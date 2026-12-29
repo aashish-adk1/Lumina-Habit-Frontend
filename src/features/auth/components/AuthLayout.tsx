@@ -1,4 +1,7 @@
 import type { ReactNode } from "react";
+import { Link } from "react-router-dom";
+
+import Logo from "@/components/Logo";
 
 interface AuthLayoutProps {
   children: ReactNode;
@@ -6,9 +9,19 @@ interface AuthLayoutProps {
 
 export default function AuthLayout({ children }: AuthLayoutProps) {
   return (
-    <main className="min-h-screen bg-[#faf9f7] flex items-center justify-center px-4 py-8">
-      <div className="w-full max-w-[286px] rounded-xl border border-border bg-card px-5 py-6 shadow-[0_8px_25px_rgba(0,0,0,0.04)]">
-        {children}
+    <main className="flex min-h-svh flex-col bg-background">
+      <div className="flex flex-1 items-center justify-center px-5 py-12 sm:px-8">
+        <div className="w-full max-w-[420px]">
+          <Link
+            to="/"
+            aria-label="Lumina Habit home"
+            className="mx-auto mb-8 flex w-fit items-center justify-center rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          >
+            <Logo />
+          </Link>
+
+          {children}
+        </div>
       </div>
     </main>
   );
