@@ -11,8 +11,8 @@ export default function Hero() {
         Behavioral science x AI
       </p>
 
-      <div className="mx-auto w-full max-w-[860px] text-center">
-        <h1 className="text-[clamp(2.75rem,7.2vw,6rem)] font-semibold leading-[0.95] tracking-[-0.05em]">
+      <div className="mx-auto w-full max-w-215 text-center">
+        <h1 className="text-[clamp(2.75rem,7.2vw,6rem)] font-semibold leading-[0.95] tracking-tighter">
           Build habits
           <br />
           even if you&apos;re
@@ -20,7 +20,7 @@ export default function Hero() {
           <span className="text-muted-foreground">Inconsistent</span>
         </h1>
 
-        <p className="mx-auto mt-7 max-w-[520px] text-pretty text-[15px] leading-relaxed text-muted-foreground sm:text-base">
+        <p className="mx-auto mt-7 max-w-130 text-pretty text-[15px] leading-relaxed text-muted-foreground sm:text-base">
           The thoughtful habit tracker engineered with micro-friction
           reductions, adaptive streak psychology, and intelligent AI coaching to
           help you show up every single day.

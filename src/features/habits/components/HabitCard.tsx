@@ -86,7 +86,7 @@ export default function HabitCard({ habit, view }: HabitCardProps) {
       >
         <div className="flex min-w-0 flex-1 items-center gap-3">
           <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-muted text-foreground">
-            <HabitIcon className="size-[18px]" />
+            <HabitIcon className="size-4.5" />
           </span>
 
           <div className="min-w-0">

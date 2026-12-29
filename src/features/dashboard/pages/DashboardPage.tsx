@@ -86,7 +86,7 @@ export default function DashboardPage() {
           <p className="text-[10px] font-medium uppercase tracking-[0.24em] text-muted-foreground">
             {dateLabel}
           </p>
-          <h1 className="mt-3 text-[clamp(2rem,4.2vw,3.25rem)] font-semibold leading-[1.02] tracking-[-0.05em]">
+          <h1 className="mt-3 text-[clamp(2rem,4.2vw,3.25rem)] font-semibold leading-[1.02] tracking-tighter">
             {greeting}, Alex.
           </h1>
           <p className="mt-3 max-w-[56ch] text-[14px] leading-relaxed text-muted-foreground">

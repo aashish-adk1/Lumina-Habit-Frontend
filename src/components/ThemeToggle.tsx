@@ -14,9 +14,9 @@ export default function ThemeToggle() {
       className="grid size-9 cursor-pointer place-items-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
     >
       {isDark ? (
-        <LuSun className="size-[18px]" />
+        <LuSun className="size-4.5" />
       ) : (
-        <LuMoon className="size-[18px]" />
+        <LuMoon className="size-4.5" />
       )}
     </button>
   );

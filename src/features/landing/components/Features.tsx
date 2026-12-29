@@ -1,5 +1,5 @@
-import type { ReactNode } from "react";
-import { LuCheck, LuHash, LuShieldCheck, LuTimer } from "react-icons/lu";
+﻿import type { ReactNode } from "react";
+import { LuBell, LuCheck, LuHash, LuShieldCheck, LuTimer } from "react-icons/lu";
 import { cn } from "cn";
 
 import { Card } from "@/components/ui/card";
@@ -14,8 +14,6 @@ const HEATMAP_LEVELS = [
   0, 1, 2, 1, 0, 2, 3, 1, 2, 0, 1, 2, 1, 2, 3, 2, 1, 0, 2, 3, 1, 3, 2, 1, 0,
   1, 2, 3, 2, 3, 1, 2, 0, 1, 2, 3,
 ];
-
-const TONES = ["Gentle", "Strict", "Sarcastic"];
 
 function TrackingVisual() {
   return (
@@ -44,25 +42,31 @@ function TrackingVisual() {
   );
 }
 
-function ToneVisual() {
+function PersonalizeVisual() {
+  const rows = [
+    { label: "Schedule", value: "Morning" },
+    { label: "Goal", value: "5 minutes" },
+    { label: "Rhythm", value: "Daily" },
+  ];
+
   return (
     <div
       aria-hidden="true"
       className="rounded-2xl border border-border/70 bg-muted/30 p-3 sm:p-4"
     >
-      <div className="inline-flex w-full flex-wrap gap-1 rounded-full border border-border bg-background p-1">
-        {TONES.map((tone, index) => (
-          <span
-            key={tone}
-            className={cn(
-              "flex-1 rounded-full px-3 py-1.5 text-center text-[11px] font-medium whitespace-nowrap",
-              index === 0
-                ? "bg-foreground text-background"
-                : "text-muted-foreground",
-            )}
+      <div className="space-y-2">
+        {rows.map((row) => (
+          <div
+            key={row.label}
+            className="flex items-center justify-between gap-3 rounded-xl border border-border bg-background px-3 py-2.5"
           >
-            {tone}
-          </span>
+            <span className="text-[10px] font-medium uppercase tracking-[0.14em] text-muted-foreground">
+              {row.label}
+            </span>
+            <span className="text-[12px] font-medium text-foreground">
+              {row.value}
+            </span>
+          </div>
         ))}
       </div>
     </div>
@@ -93,6 +97,32 @@ function HeatmapVisual() {
       <div className="mt-3 flex items-center justify-between text-[9px] font-medium text-muted-foreground">
         <span>12 weeks</span>
         <span>Today</span>
+      </div>
+    </div>
+  );
+}
+
+function ReminderVisual() {
+  return (
+    <div
+      aria-hidden="true"
+      className="rounded-2xl border border-border/70 bg-muted/30 p-3 sm:p-4"
+    >
+      <div className="flex items-center gap-3 rounded-xl border border-border bg-background p-3.5">
+        <span className="grid size-9 shrink-0 place-items-center rounded-full bg-muted text-foreground">
+          <LuBell className="size-4" />
+        </span>
+
+        <div className="min-w-0 flex-1">
+          <p className="text-[12px] font-medium">Time for your habit</p>
+          <p className="mt-1 text-[10px] text-muted-foreground">
+            Read for 10 minutes
+          </p>
+        </div>
+
+        <span className="shrink-0 rounded-full bg-muted px-2 py-1 text-[9px] font-medium uppercase tracking-[0.14em] text-muted-foreground">
+          Now
+        </span>
       </div>
     </div>
   );
@@ -160,8 +190,8 @@ function FeatureCard({
 export default function Features() {
   return (
     <section id="features" className="scroll-mt-24 py-20 sm:py-24 lg:py-28">
-      <div className="mx-auto w-full max-w-[1200px] px-5 sm:px-8 lg:px-12">
-        <div className="mx-auto max-w-[660px] text-center">
+      <div className="mx-auto w-full max-w-300 px-5 sm:px-8 lg:px-12">
+        <div className="mx-auto max-w-165 text-center">
           <p className="text-[10px] font-medium uppercase tracking-[0.24em] text-muted-foreground">
             Features
           </p>
@@ -174,28 +204,33 @@ export default function Features() {
         <div className="mt-12 grid gap-4 sm:mt-14 md:grid-cols-2 lg:grid-cols-3">
           <FeatureCard
             title="Three ways to track"
-            text="Some habits need a timer, some need a count, and some just need a tick. Pick what fits each one."
+            text="Some habits need a timer, some need a count, and some just need a tick. Choose the tracking method that works best for each habit."
             visual={<TrackingVisual />}
             className="md:col-span-2"
           />
 
           <FeatureCard
-            title="Choose your coach's tone"
-            text="The AI coach can be gentle, strict or a little sarcastic. You decide."
-            visual={<ToneVisual />}
+            title="Your habit, your way"
+            text="No rigid routines or one-size-fits-all rules. You decide how, when and what works best for you. Build habits on your own terms."
+            visual={<PersonalizeVisual />}
           />
 
           <FeatureCard
             title="See your progress"
-            text="Every day you show up fills in a square on a calendar-style grid."
+            text="Every day you show up fills in a square on your calendar-style grid. Watch your consistency grow, one day at a time."
             visual={<HeatmapVisual />}
+          />
+
+          <FeatureCard
+            title="Daily reminders"
+            text="Life gets busy, and intentions can easily be forgotten. Get regular reminders to bring your habits back to your attention and keep you accountable."
+            visual={<ReminderVisual />}
           />
 
           <FeatureCard
             title="Recovery tokens"
             text="Life gets in the way. A recovery token keeps your streak alive when you miss a day, so you can pick up again the next day."
             visual={<RecoveryVisual />}
-            className="md:col-span-2"
           />
         </div>
       </div>

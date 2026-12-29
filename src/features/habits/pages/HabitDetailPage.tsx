@@ -73,7 +73,7 @@ export default function HabitDetailPage() {
             <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-muted-foreground">
               Timer habit · Daily · 90 min
             </p>
-            <h1 className="mt-2 text-[clamp(2rem,4vw,3rem)] font-semibold leading-[1.03] tracking-[-0.05em]">
+            <h1 className="mt-2 text-[clamp(2rem,4vw,3rem)] font-semibold leading-[1.03] tracking-tighter">
               Deep Work &amp; Code
             </h1>
             <p className="mt-3 max-w-[58ch] text-[14px] leading-relaxed text-muted-foreground">

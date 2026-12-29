@@ -1,5 +1,5 @@
-import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+﻿import { useEffect, useState } from "react";
+import { Link, NavLink } from "react-router-dom";
 import { LuMenu, LuX } from "react-icons/lu";
 import { cn } from "cn";
 
@@ -8,10 +8,10 @@ import ThemeToggle from "@/components/ThemeToggle";
 import { buttonVariants } from "@/components/ui/button";
 
 const NAV_LINKS = [
-  { label: "Features", href: "#features" },
-  { label: "Methodology", href: "#methodology" },
-  { label: "Testimonials", href: "#testimonials" },
-  { label: "Pricing", href: "#pricing" },
+  { label: "Features", to: "/features" },
+  { label: "Methodology", to: "/methodology" },
+  { label: "Testimonials", to: "/testimonials" },
+  { label: "Pricing", to: "/pricing" },
 ];
 
 export default function Navbar() {
@@ -46,7 +46,7 @@ export default function Navbar() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-background/80 backdrop-blur-xl">
-      <div className="mx-auto flex h-16 w-full max-w-[1200px] items-center justify-between gap-4 px-5 sm:px-8 lg:grid lg:h-[72px] lg:grid-cols-[1fr_auto_1fr] lg:px-12">
+      <div className="mx-auto flex h-16 w-full max-w-300 items-center justify-between gap-4 px-5 sm:px-8 lg:grid lg:h-18 lg:grid-cols-[1fr_auto_1fr] lg:px-12">
         {/* Brand */}
         <Link
           to="/"
@@ -60,14 +60,21 @@ export default function Navbar() {
         {/* Desktop nav */}
         <nav aria-label="Main" className="hidden lg:block">
           <ul className="flex items-center gap-1">
-            {NAV_LINKS.map(({ label, href }) => (
-              <li key={href}>
-                <a
-                  href={href}
-                  className="block rounded-full px-3.5 py-2 text-[13px] font-medium text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            {NAV_LINKS.map(({ label, to }) => (
+              <li key={to}>
+                <NavLink
+                  to={to}
+                  className={({ isActive }) =>
+                    cn(
+                      "block rounded-full px-3.5 py-2 text-[13px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                      isActive
+                        ? "text-foreground"
+                        : "text-muted-foreground hover:text-foreground",
+                    )
+                  }
                 >
                   {label}
-                </a>
+                </NavLink>
               </li>
             ))}
           </ul>
@@ -118,9 +125,9 @@ export default function Navbar() {
             )}
           >
             {menuOpen ? (
-              <LuX className="size-[18px]" />
+              <LuX className="size-4.5" />
             ) : (
-              <LuMenu className="size-[18px]" />
+              <LuMenu className="size-4.5" />
             )}
           </button>
         </div>
@@ -134,18 +141,25 @@ export default function Navbar() {
         >
           <nav
             aria-label="Mobile"
-            className="mx-auto w-full max-w-[1200px] px-5 py-4 sm:px-8"
+            className="mx-auto w-full max-w-300 px-5 py-4 sm:px-8"
           >
             <ul className="flex flex-col">
-              {NAV_LINKS.map(({ label, href }) => (
-                <li key={href}>
-                  <a
-                    href={href}
+              {NAV_LINKS.map(({ label, to }) => (
+                <li key={to}>
+                  <NavLink
+                    to={to}
                     onClick={() => setMenuOpen(false)}
-                    className="block rounded-lg px-3 py-3 text-[15px] font-medium text-muted-foreground transition-colors hover:bg-muted/60 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    className={({ isActive }) =>
+                      cn(
+                        "block rounded-lg px-3 py-3 text-[15px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                        isActive
+                          ? "bg-muted/60 text-foreground"
+                          : "text-muted-foreground hover:bg-muted/60 hover:text-foreground",
+                      )
+                    }
                   >
                     {label}
-                  </a>
+                  </NavLink>
                 </li>
               ))}
             </ul>

@@ -22,16 +22,6 @@ export default function CtaButtons({ className }: { className?: string }) {
         Start for free
         <LuArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
       </Link>
-
-      <Link
-        to="/login"
-        className={cn(
-          buttonVariants({ variant: "outline", size: "lg" }),
-          "h-12 rounded-full border-border px-6 text-[13px] font-medium",
-        )}
-      >
-        Log in
-      </Link>
     </div>
   );
 }

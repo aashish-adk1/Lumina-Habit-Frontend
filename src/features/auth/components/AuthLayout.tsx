@@ -11,7 +11,7 @@ export default function AuthLayout({ children }: AuthLayoutProps) {
   return (
     <main className="flex min-h-svh flex-col bg-background">
       <div className="flex flex-1 items-center justify-center px-5 py-12 sm:px-8">
-        <div className="w-full max-w-[420px]">
+        <div className="w-full max-w-105">
           <Link
             to="/"
             aria-label="Lumina Habit home"

@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+﻿import { Link } from "react-router-dom";
 
 import Logo from "@/components/Logo";
 
@@ -10,8 +10,8 @@ const FOOTER_LINKS = [
 
 export default function Footer() {
   return (
-    <footer className="border-t border-border">
-      <div className="mx-auto flex w-full max-w-[1200px] flex-col gap-6 px-5 py-10 sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-12">
+    <footer className="mt-auto border-t border-border">
+      <div className="mx-auto flex w-full max-w-300 flex-col items-start gap-4 px-5 py-6 sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-12">
         <Link
           to="/"
           aria-label="Lumina Habit home"
@@ -24,7 +24,7 @@ export default function Footer() {
         </Link>
 
         <nav aria-label="Footer">
-          <ul className="flex flex-wrap items-center gap-x-6 gap-y-3">
+          <ul className="flex flex-wrap items-center gap-x-6 gap-y-2">
             {FOOTER_LINKS.map(({ label, href }) => (
               <li key={href}>
                 <a

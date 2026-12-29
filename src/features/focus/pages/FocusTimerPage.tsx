@@ -199,12 +199,12 @@ export default function FocusTimerPage() {
         active="Focus Timer"
         sidebarNote="One habit, one timer, nothing else competing for you."
       >
-        <div className="mx-auto w-full max-w-[760px]">
+        <div className="mx-auto w-full max-w-190">
           <section className="text-center">
             <p className="text-[10px] font-medium uppercase tracking-[0.24em] text-muted-foreground">
               Focus timer
             </p>
-            <h1 className="mt-3 text-[clamp(1.75rem,4vw,2.75rem)] font-semibold leading-[1.05] tracking-[-0.05em]">
+            <h1 className="mt-3 text-[clamp(1.75rem,4vw,2.75rem)] font-semibold leading-[1.05] tracking-tighter">
               {HABIT_NAME}
             </h1>
             <div className="mt-3 flex items-center justify-center gap-2 text-[13px] text-muted-foreground">
@@ -220,7 +220,7 @@ export default function FocusTimerPage() {
             targetSeconds={TARGET_SECONDS}
             running={running}
             logged={logged}
-            className="mx-auto mt-8 max-w-[520px]"
+            className="mx-auto mt-8 max-w-130"
           />
 
           <section className="mx-auto mt-2 max-w-[600px] rounded-2xl border border-border bg-card p-5 text-center sm:p-6">

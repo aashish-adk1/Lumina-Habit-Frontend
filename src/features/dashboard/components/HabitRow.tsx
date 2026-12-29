@@ -60,7 +60,7 @@ export default function HabitRow({
               complete && "border-foreground bg-foreground text-background",
             )}
           >
-            <Icon className="size-[18px]" />
+            <Icon className="size-4.5" />
           </span>
 
           <div className="min-w-0">

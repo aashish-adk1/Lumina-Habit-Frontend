@@ -33,7 +33,7 @@ export default function AppShell({
 
   return (
     <div className="min-h-dvh bg-background">
-      <aside className="fixed inset-y-0 left-0 z-40 hidden w-[264px] flex-col border-r border-border bg-background px-5 py-7 lg:flex">
+      <aside className="fixed inset-y-0 left-0 z-40 hidden w-66 flex-col border-r border-border bg-background px-5 py-7 lg:flex">
         <Link
           to="/dashboard"
           aria-label="Lumina Habit dashboard"
@@ -59,9 +59,9 @@ export default function AppShell({
         </div>
       </aside>
 
-      <div className="lg:pl-[264px]">
+      <div className="lg:pl-66">
         <header className="sticky top-0 z-30 border-b border-border bg-background/85 backdrop-blur-xl">
-          <div className="mx-auto flex h-16 w-full max-w-[1400px] items-center justify-between gap-3 px-5 sm:px-8 lg:h-[72px] lg:px-10">
+          <div className="mx-auto flex h-16 w-full max-w-350 items-center justify-between gap-3 px-5 sm:px-8 lg:h-18 lg:px-10">
             <div className="flex items-center gap-3">
               <Link
                 to="/dashboard"
@@ -119,13 +119,13 @@ export default function AppShell({
           </div>
 
           <div className="border-t border-border lg:hidden">
-            <div className="mx-auto w-full max-w-[1400px] px-3 py-2 sm:px-6">
+            <div className="mx-auto w-full max-w-350 px-3 py-2 sm:px-6">
               <DashboardNav variant="mobile" active={active} />
             </div>
           </div>
         </header>
 
-        <main className="mx-auto w-full max-w-[1400px] px-5 pb-16 pt-8 sm:px-8 lg:px-10 lg:pt-10">
+        <main className="mx-auto w-full max-w-350 px-5 pb-16 pt-8 sm:px-8 lg:px-10 lg:pt-10">
           {children}
         </main>
       </div>
