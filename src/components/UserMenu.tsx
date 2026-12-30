@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { cn } from "cn";
 import { LuChevronDown, LuLogOut, LuSettings2 } from "react-icons/lu";
 
@@ -72,15 +72,15 @@ export default function UserMenu() {
 
           <div className="my-1 h-px bg-border" />
 
-          <a
-            href="#"
+          <Link
+            to="/dashboard/settings"
             role="menuitem"
             onClick={() => setOpen(false)}
             className="flex cursor-pointer items-center gap-2.5 rounded-lg px-2.5 py-2 text-[13px] text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             <LuSettings2 className="size-4" />
             Settings
-          </a>
+          </Link>
 
           <button
             type="button"

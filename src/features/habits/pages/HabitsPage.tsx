@@ -13,7 +13,6 @@ import {
   LuX,
 } from "react-icons/lu";
 
-import AppShell from "@/components/AppShell";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import HabitCard from "../components/HabitCard";
@@ -119,10 +118,7 @@ export default function HabitsPage() {
   }
 
   return (
-    <AppShell
-      active="Habits"
-      sidebarNote="Keep the list honest. Archive what no longer fits."
-    >
+    <>
       <section className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <p className="text-[10px] font-medium uppercase tracking-[0.24em] text-muted-foreground">
@@ -410,7 +406,7 @@ export default function HabitsPage() {
           </p>
         </div>
       )}
-    </AppShell>
+    </>
   );
 }
 

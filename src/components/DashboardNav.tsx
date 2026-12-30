@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+﻿import { NavLink } from "react-router-dom";
 import { cn } from "cn";
 import {
   LuChartNoAxesColumnIncreasing,
@@ -19,25 +19,21 @@ const NAV_ITEMS: NavItem[] = [
   { label: "Habits", href: "/dashboard/habits", icon: LuListChecks },
   {
     label: "Stats",
-    href: "#",
+    href: "/dashboard/stats",
     icon: LuChartNoAxesColumnIncreasing,
   },
   { label: "Focus Timer", href: "/dashboard/focus", icon: LuTimer },
-  { label: "Settings", href: "#", icon: LuSettings2 },
+  { label: "Settings", href: "/dashboard/settings", icon: LuSettings2 },
 ];
 
 type DashboardNavProps = {
   variant?: "sidebar" | "mobile";
-  active?: string;
   className?: string;
-  onNavigate?: () => void;
 };
 
 export default function DashboardNav({
   variant = "sidebar",
-  active = "Dashboard",
   className,
-  onNavigate,
 }: DashboardNavProps) {
   const isSidebar = variant === "sidebar";
 
@@ -54,15 +50,15 @@ export default function DashboardNav({
         }
       >
         {NAV_ITEMS.map(({ label, href, icon: Icon }) => {
-          const current = label === active;
-          const itemClassName = cn(
-            "flex cursor-pointer items-center rounded-lg text-[13px] font-medium transition-colors",
-            "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
-            isSidebar ? "gap-3 px-3 py-2.5" : "shrink-0 gap-2 px-3 py-2",
-            current
-              ? "bg-muted text-foreground"
-              : "text-muted-foreground hover:bg-muted/60 hover:text-foreground",
-          );
+          const itemClassName = ({ isActive }: { isActive: boolean }) =>
+            cn(
+              "flex cursor-pointer items-center rounded-lg text-[13px] font-medium transition-colors",
+              "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+              isSidebar ? "gap-3 px-3 py-2.5" : "shrink-0 gap-2 px-3 py-2",
+              isActive
+                ? "bg-muted text-foreground"
+                : "text-muted-foreground hover:bg-muted/60 hover:text-foreground",
+            );
           const content = (
             <>
               <Icon className="size-4" />
@@ -73,16 +69,22 @@ export default function DashboardNav({
           return (
             <li key={label}>
               {href.startsWith("/") ? (
-                <Link
+                <NavLink
                   to={href}
-                  aria-current={current ? "page" : undefined}
-                  onClick={onNavigate}
+                  end={href === "/dashboard"}
                   className={itemClassName}
                 >
                   {content}
-                </Link>
+                </NavLink>
               ) : (
-                <a href={href} onClick={onNavigate} className={itemClassName}>
+                <a
+                  href={href}
+                  className={cn(
+                    "flex cursor-pointer items-center rounded-lg text-[13px] font-medium text-muted-foreground transition-colors hover:bg-muted/60 hover:text-foreground",
+                    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                    isSidebar ? "gap-3 px-3 py-2.5" : "shrink-0 gap-2 px-3 py-2",
+                  )}
+                >
                   {content}
                 </a>
               )}

@@ -11,7 +11,6 @@ import {
   LuVolumeX,
 } from "react-icons/lu";
 
-import AppShell from "@/components/AppShell";
 import { Button } from "@/components/ui/button";
 import FocusDial from "../components/FocusDial";
 import FocusTimerPopout from "../components/FocusTimerPopout";
@@ -195,11 +194,7 @@ export default function FocusTimerPage() {
 
   return (
     <>
-      <AppShell
-        active="Focus Timer"
-        sidebarNote="One habit, one timer, nothing else competing for you."
-      >
-        <div className="mx-auto w-full max-w-190">
+      <div className="mx-auto w-full max-w-190">
           <section className="text-center">
             <p className="text-[10px] font-medium uppercase tracking-[0.24em] text-muted-foreground">
               Focus timer
@@ -336,8 +331,7 @@ export default function FocusTimerPage() {
               is still alive.
             </p>
           )}
-        </div>
-      </AppShell>
+      </div>
 
       {popout &&
         createPortal(

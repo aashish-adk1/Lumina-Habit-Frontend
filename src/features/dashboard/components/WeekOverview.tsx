@@ -92,11 +92,11 @@ export default function WeekOverview({
                 <div
                   role="img"
                   aria-label={ariaLabel}
-                  className="flex h-16 w-full items-end justify-center rounded-lg bg-muted/60 p-1"
+                  className="flex h-16 w-full items-end overflow-hidden rounded-lg bg-foreground/10"
                 >
                   <div
                     className={cn(
-                      "w-full rounded-[4px] transition-all",
+                      "w-full transition-all",
                       day.count === null ? "bg-transparent" : "bg-foreground",
                     )}
                     style={{

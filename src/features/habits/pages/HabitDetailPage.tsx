@@ -13,7 +13,6 @@ import {
   LuTimer,
 } from "react-icons/lu";
 
-import AppShell from "@/components/AppShell";
 import { Button, buttonVariants } from "@/components/ui/button";
 
 const WEEK_LABELS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
@@ -51,11 +50,7 @@ const STATS = [
 
 export default function HabitDetailPage() {
   return (
-    <AppShell
-      active="Habits"
-      breadcrumb={["Habits", "Deep Work & Code"]}
-      sidebarNote="One habit, seen clearly. Adjust it without starting over."
-    >
+    <>
       <Link
         to="/dashboard/habits"
         className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg text-[13px] font-medium text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
@@ -301,6 +296,6 @@ export default function HabitDetailPage() {
           </Button>
         </section>
       </div>
-    </AppShell>
+    </>
   );
 }

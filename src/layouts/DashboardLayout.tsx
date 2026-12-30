@@ -1,36 +1,14 @@
-import type { ReactNode } from "react";
-import { Link } from "react-router-dom";
+import { Link, Outlet } from "react-router-dom";
 import { cn } from "cn";
 import { LuMaximize2 } from "react-icons/lu";
 
 import ThemeToggle from "@/components/ThemeToggle";
 import { buttonVariants } from "@/components/ui/button";
-import DashboardNav from "@/features/dashboard/components/DashboardNav";
-import UserMenu from "@/features/dashboard/components/UserMenu";
+import DashboardNav from "@/components/DashboardNav";
+import UserMenu from "@/components/UserMenu";
 import Logo from "@/components/Logo";
 
-export type AppSection =
-  | "Dashboard"
-  | "Habits"
-  | "Stats"
-  | "Focus Timer"
-  | "Settings";
-
-type AppShellProps = {
-  children: ReactNode;
-  active?: AppSection;
-  breadcrumb?: string[];
-  sidebarNote?: string;
-};
-
-export default function AppShell({
-  children,
-  active = "Dashboard",
-  breadcrumb,
-  sidebarNote = "Small steps, repeated often. That is the whole method.",
-}: AppShellProps) {
-  const trail = breadcrumb ?? [active];
-
+export default function DashboardLayout() {
   return (
     <div className="min-h-dvh bg-background">
       <aside className="fixed inset-y-0 left-0 z-40 hidden w-66 flex-col border-r border-border bg-background px-5 py-7 lg:flex">
@@ -46,7 +24,7 @@ export default function AppShell({
           <p className="px-3 text-[10px] font-medium uppercase tracking-[0.2em] text-muted-foreground">
             Workspace
           </p>
-          <DashboardNav className="mt-3" active={active} />
+          <DashboardNav className="mt-3" />
         </div>
 
         <div className="mt-auto rounded-xl border border-border bg-muted/30 p-4">
@@ -54,7 +32,7 @@ export default function AppShell({
             Today&apos;s focus
           </p>
           <p className="mt-2 text-[13px] leading-relaxed text-muted-foreground">
-            {sidebarNote}
+            Small steps, repeated often. That is the whole method.
           </p>
         </div>
       </aside>
@@ -71,23 +49,9 @@ export default function AppShell({
                 <Logo />
               </Link>
 
-              <div className="hidden items-center gap-2 text-[13px] text-muted-foreground lg:flex">
-                <span>Workspace</span>
-                <span aria-hidden="true" className="text-border">
-                  /
-                </span>
-                {trail.slice(0, -1).map((part) => (
-                  <span key={part} className="flex items-center gap-2">
-                    {part}
-                    <span aria-hidden="true" className="text-border">
-                      /
-                    </span>
-                  </span>
-                ))}
-                <span className="font-medium text-foreground">
-                  {trail[trail.length - 1]}
-                </span>
-              </div>
+              <span className="hidden text-[13px] font-medium text-foreground lg:inline">
+                Workspace
+              </span>
             </div>
 
             <div className="flex items-center gap-2">
@@ -120,13 +84,13 @@ export default function AppShell({
 
           <div className="border-t border-border lg:hidden">
             <div className="mx-auto w-full max-w-350 px-3 py-2 sm:px-6">
-              <DashboardNav variant="mobile" active={active} />
+              <DashboardNav variant="mobile" />
             </div>
           </div>
         </header>
 
         <main className="mx-auto w-full max-w-350 px-5 pb-16 pt-8 sm:px-8 lg:px-10 lg:pt-10">
-          {children}
+          <Outlet />
         </main>
       </div>
     </div>
