@@ -2,9 +2,26 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" href="/logo.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>lumina-habit</title>
+    <meta
+      name="description"
+      content="Lumina Habit is a thoughtful habit tracker built with behavioral science and adaptive AI coaching, so you can show up even when you're inconsistent."
+    />
+    <title>Lumina Habit — Build habits even if you're inconsistent</title>
+    <script>
+      // Apply the saved theme before first paint to avoid a flash of the wrong theme.
+      (function () {
+        try {
+          var stored = window.localStorage.getItem("lumina-theme");
+          var dark = stored === "dark";
+          document.documentElement.classList.toggle("dark", dark);
+          document.documentElement.style.colorScheme = dark ? "dark" : "light";
+        } catch (error) {
+          // Ignore storage access errors and use the light theme.
+        }
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>
