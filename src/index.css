@@ -243,3 +243,15 @@
     scroll-behavior: auto !important;
   }
 }
+
+
+
+/* Hide scrollbar but preserve scrolling */
+* {
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* Internet Explorer / Edge legacy */
+}
+
+*::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Edge */
+}

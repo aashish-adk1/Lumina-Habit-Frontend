@@ -1,5 +1,4 @@
 import { Link } from "react-router-dom";
-import { LuArrowRight, LuMail, LuUser } from "react-icons/lu";
 
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -10,39 +9,35 @@ import GoogleButton from "./GoogleButton";
 
 export default function SignupForm() {
   return (
-    <Card className="gap-0 rounded-2xl border border-border bg-card py-0 ring-0">
-      <div className="p-7 sm:p-8">
+    <Card className="gap-0 rounded-xl border border-border bg-card py-0 ring-0">
+      <div className="p-6 sm:p-8">
         <div>
-          <h1 className="text-[26px] font-semibold leading-tight tracking-[-0.04em]">
+          <h1 className="text-[24px] font-semibold leading-tight tracking-[-0.035em] sm:text-[26px]">
             Create your account
           </h1>
 
-          <p className="mt-2 text-[13px] leading-relaxed text-muted-foreground">
-            Start building better habits and keep your momentum going.
+          <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+            Start tracking the habits that matter to you.
           </p>
         </div>
 
-        <GoogleButton className="mt-7" />
+        <GoogleButton className="mt-6" />
 
         <div className="my-6 flex items-center gap-3">
           <Separator className="flex-1" />
 
-          <span className="shrink-0 text-[10px] font-medium uppercase tracking-[0.16em] text-muted-foreground">
-            or continue with email
+          <span className="shrink-0 text-[11px] text-muted-foreground">
+            or
           </span>
 
           <Separator className="flex-1" />
         </div>
 
-        <form
-          onSubmit={(event) => event.preventDefault()}
-          className="space-y-4"
-        >
+        <form onSubmit={(event) => event.preventDefault()} className="space-y-4">
           <TextField
             id="signup-name"
             label="Full name"
             type="text"
-            icon={LuUser}
             placeholder="Alex Johnson"
             autoComplete="name"
           />
@@ -51,7 +46,6 @@ export default function SignupForm() {
             id="signup-email"
             label="Email"
             type="email"
-            icon={LuMail}
             placeholder="alex@example.com"
             autoComplete="email"
           />
@@ -65,22 +59,19 @@ export default function SignupForm() {
 
           <Button
             type="submit"
-            className="h-11 w-full rounded-full text-[13px] font-medium"
+            className="h-10 w-full rounded-lg text-sm font-medium"
           >
             Create account
-            <LuArrowRight className="size-4" />
           </Button>
         </form>
 
-        <Separator className="my-6" />
-
-        <p className="text-center text-[12px] text-muted-foreground">
+        <p className="mt-6 border-t border-border pt-5 text-center text-[13px] text-muted-foreground">
           Already have an account?{" "}
           <Link
             to="/login"
-            className="rounded-sm font-medium text-foreground hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="rounded-sm font-medium text-foreground underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
-            Log in
+            Sign in
           </Link>
         </p>
       </div>

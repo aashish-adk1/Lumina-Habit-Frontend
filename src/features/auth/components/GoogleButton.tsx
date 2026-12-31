@@ -36,7 +36,7 @@ export default function GoogleButton({ className }: { className?: string }) {
       type="button"
       variant="outline"
       className={cn(
-        "h-11 w-full gap-3 rounded-full border-border text-[13px] font-medium",
+        "h-10 w-full gap-2.5 rounded-lg border-border text-[13px] font-medium",
         className,
       )}
     >

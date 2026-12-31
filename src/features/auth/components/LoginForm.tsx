@@ -1,5 +1,4 @@
 import { Link } from "react-router-dom";
-import { LuArrowRight, LuMail } from "react-icons/lu";
 
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -12,39 +11,35 @@ import GoogleButton from "./GoogleButton";
 
 export default function LoginForm() {
   return (
-    <Card className="gap-0 rounded-2xl border border-border bg-card py-0 ring-0">
-      <div className="p-7 sm:p-8">
+    <Card className="gap-0 rounded-xl border border-border bg-card py-0 ring-0">
+      <div className="p-6 sm:p-8">
         <div>
-          <h1 className="text-[26px] font-semibold leading-tight tracking-[-0.04em]">
+          <h1 className="text-[24px] font-semibold leading-tight tracking-[-0.035em] sm:text-[26px]">
             Welcome back
           </h1>
 
-          <p className="mt-2 text-[13px] leading-relaxed text-muted-foreground">
-            Sign in to track your habits and maintain your momentum.
+          <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+            Sign in to continue to your dashboard.
           </p>
         </div>
 
-        <GoogleButton className="mt-7" />
+        <GoogleButton className="mt-6" />
 
         <div className="my-6 flex items-center gap-3">
           <Separator className="flex-1" />
 
-          <span className="shrink-0 text-[10px] font-medium uppercase tracking-[0.16em] text-muted-foreground">
-            or continue with email
+          <span className="shrink-0 text-[11px] text-muted-foreground">
+            or
           </span>
 
           <Separator className="flex-1" />
         </div>
 
-        <form
-          onSubmit={(event) => event.preventDefault()}
-          className="space-y-4"
-        >
+        <form onSubmit={(event) => event.preventDefault()} className="space-y-4">
           <TextField
             id="login-email"
             label="Email"
             type="email"
-            icon={LuMail}
             placeholder="alex@example.com"
             autoComplete="email"
           />
@@ -54,45 +49,43 @@ export default function LoginForm() {
             label="Password"
             placeholder="Enter your password"
             autoComplete="current-password"
-            action={
-              <Link
-                to="/forgot-password"
-                className="rounded-sm text-[11px] font-medium text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-              >
-                Forgot password?
-              </Link>
-            }
           />
 
-          <div className="flex items-center gap-2.5 pt-1">
-            <Checkbox id="remember" />
+          <div className="flex items-center justify-between gap-3 pt-1">
+            <div className="flex items-center gap-2">
+              <Checkbox id="remember" />
 
-            <Label
-              htmlFor="remember"
-              className="cursor-pointer text-[12px] font-normal text-muted-foreground"
+              <Label
+                htmlFor="remember"
+                className="cursor-pointer text-[13px] font-normal text-muted-foreground"
+              >
+                Remember me
+              </Label>
+            </div>
+
+            <Link
+              to="/forgot-password"
+              className="rounded-sm text-[13px] font-medium text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
-              Remember this device for 30 days
-            </Label>
+              Forgot password?
+            </Link>
           </div>
 
           <Button
             type="submit"
-            className="h-11 w-full rounded-full text-[13px] font-medium"
+            className="h-10 w-full rounded-lg text-sm font-medium"
           >
             Sign in
-            <LuArrowRight className="size-4" />
           </Button>
         </form>
 
-        <Separator className="my-6" />
-
-        <p className="text-center text-[12px] text-muted-foreground">
-          Don&apos;t have an account yet?{" "}
+        <p className="mt-6 border-t border-border pt-5 text-center text-[13px] text-muted-foreground">
+          New to Lumina Habit?{" "}
           <Link
             to="/signup"
-            className="rounded-sm font-medium text-foreground hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="rounded-sm font-medium text-foreground underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
-            Sign up for free
+            Create an account
           </Link>
         </p>
       </div>
